@@ -14,7 +14,7 @@
 enum layers {
     _COLEMAK_DH, // Colemak-DH, mặc định khi cắm
     _GAME,       // QWERTY thuần cho game chung chung — không combo, không hold-tap
-    _LOL,        // Liên Minh Huyền Thoại — chỉ mảnh trái, mảnh phải tắt
+    _LOL,        // Liên Minh Huyền Thoại — trái chơi, phải media + Win+1..5
     _SF6,        // Street Fighter 6 — kiểu hitbox, phím mặc định Classic
     _LOWER,      // Số + ký hiệu (giữ thumb trái trong)
     _RAISE,      // Nav + mod thường (giữ thumb phải trong)
@@ -51,23 +51,23 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      * ,-----------------------------------------.                    ,-----------------------------------------.
      * | SYS  |  1   |  2   |  3   |  4   |  5   |                    |  6   |  7   |  8   |  9   |  0   |  `   |
      * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
-     * | Esc  |  Q   |  W   |  F   |  P   |  B   |                    |  J   |  L   |  U   |  Y   |  ;   | Bspc |
+     * | Tab  |  Q   |  W   |  F   |  P   |  B   |                    |  J   |  L   |  U   |  Y   |  ;   | Bspc |
      * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
-     * | Tab  |  A   |  R   |  S   |  T   |  G   |-------.    ,-------|  M   |  N   |  E   |  I   |  O   |  '   |
+     * | Esc  |  A   |  R   |  S   |  T   |  G   |-------.    ,-------|  M   |  N   |  E   |  I   |  O   |  '   |
      * |------+------+------+------+------+------| Mute  |    | Play  |------+------+------+------+------+------|
      * | Shift|  Z   |  X   |  C   |  D   |  V   |-------|    |-------|  K   |  H   |  ,   |  .   |  /   | Shift|
      * `-----------------------------------------/       /     \      \-----------------------------------------'
-     *            | Alt  | Gui  | Ctrl |LOW/⌫ | /Space  /       \Enter \  |RAI/⇥ | Ctrl | Gui  | Alt  |
+     *            | Alt  | Gui  | Ctrl |LOWER | /Space  /       \Enter \  |RAISE | Ctrl | Gui  | Alt  |
      *            `----------------------------------'           '------''---------------------------'
-     * Thumb trong: tap = Bspc/Tab, giữ = LOWER/RAISE (layer-tap, không phải mod-tap).
+     * Thumb trong: chỉ giữ = LOWER/RAISE (MO, không có tap). Giữ cả 2 = ADJUST.
      * Space + Enter (cùng lúc) = bật/tắt MOUSE.
      */
     [_COLEMAK_DH] = LAYOUT(
         MO(_SYS), KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                       KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_GRV,
-        KC_ESC,   KC_Q,    KC_W,    KC_F,    KC_P,    KC_B,                       KC_J,    KC_L,    KC_U,    KC_Y,    KC_SCLN, KC_BSPC,
-        KC_TAB,   KC_A,    KC_R,    KC_S,    KC_T,    KC_G,                       KC_M,    KC_N,    KC_E,    KC_I,    KC_O,    KC_QUOT,
+        KC_TAB,   KC_Q,    KC_W,    KC_F,    KC_P,    KC_B,                       KC_J,    KC_L,    KC_U,    KC_Y,    KC_SCLN, KC_BSPC,
+        KC_ESC,   KC_A,    KC_R,    KC_S,    KC_T,    KC_G,                       KC_M,    KC_N,    KC_E,    KC_I,    KC_O,    KC_QUOT,
         KC_LSFT,  KC_Z,    KC_X,    KC_C,    KC_D,    KC_V,    KC_MUTE,  KC_MPLY, KC_K,    KC_H,    KC_COMM, KC_DOT,  KC_SLSH, KC_RSFT,
-                  KC_LALT, KC_LGUI, KC_LCTL, LT(_LOWER, KC_BSPC), KC_SPC,     KC_ENT,  LT(_RAISE, KC_TAB), KC_RCTL, KC_RGUI, KC_RALT
+                  KC_LALT, KC_LGUI, KC_LCTL, MO(_LOWER), KC_SPC,               KC_ENT,  MO(_RAISE), KC_RCTL, KC_RGUI, KC_RALT
     ),
 
     /*
@@ -89,15 +89,23 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     /*
-     * LOL (layer 2) — LMHT. Hàng 1: SYS -- Ctrl+6 Alt+Tab Play/Pause Next.
-     * Hàng 2: B 1–5. Hàng 3: Tab A QWER. Hàng 4: Ctrl Z X C D F. Thumb: G P T V Space. Phải tắt.
+     * LOL (layer 2) — LMHT. Nửa trái = chơi, nửa phải = media + chuyển cửa sổ Windows.
+     * Hàng trên cùng trái chỉ để phím không gấp: Ctrl+6 (thông thạo), Ctrl+F (FPS/ping), U (cụng tay), T (bảng biểu cảm), 1 ô trống.
+     * Phím cần bấm nhanh ở thumb: H (ping cần tầm nhìn) thay chỗ T ở thumb.
+     * ,-----------------------------------------.                    ,-----------------------------------------.
+     * | SYS  |Ctrl+6|Ctrl+F|  --  |  U   |  T   |                    | Win1 | Win2 | Win3 | Win4 | Win5 |AltTab|
+     * |  B   |  1   |  2   |  3   |  4   |  5   |                    |  --  |  --  |  --  |  --  |  --  |  --  |
+     * | Tab  |  A   |  Q   |  W   |  E   |  R   |-------.    ,-------|  --  | Prev | Play | Next |  --  |  --  |
+     * | Ctrl |  Z   |  X   |  C   |  D   |  F   | Mute  |    |  --   |  --  |  --  |  --  |  --  |  --  |  --  |
+     *            |  G   |  P   |  H   |  V   | Space |          |  --   |  --  |  --  |  --  |  --  |
+     * Encoder trái vẫn là volume, nhấn = Mute; encoder phải tắt.
      */
     [_LOL] = LAYOUT(
-        MO(_SYS), XXXXXXX, LCTL(KC_6), LALT(KC_TAB), KC_MPLY, KC_MNXT,           XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+        MO(_SYS), LCTL(KC_6), LCTL(KC_F), XXXXXXX, KC_U, KC_T,                   LGUI(KC_1), LGUI(KC_2), LGUI(KC_3), LGUI(KC_4), LGUI(KC_5), LALT(KC_TAB),
         KC_B,     KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                       XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
-        KC_TAB,   KC_A,    KC_Q,    KC_W,    KC_E,    KC_R,                       XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
-        KC_LCTL,  KC_Z,    KC_X,    KC_C,    KC_D,    KC_F,    XXXXXXX,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
-                  KC_G,    KC_P,    KC_T,    KC_V,    KC_SPC,                     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX
+        KC_TAB,   KC_A,    KC_Q,    KC_W,    KC_E,    KC_R,                       XXXXXXX, KC_MPRV, KC_MPLY, KC_MNXT, XXXXXXX, XXXXXXX,
+        KC_LCTL,  KC_Z,    KC_X,    KC_C,    KC_D,    KC_F,    KC_MUTE,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+                  KC_G,    KC_P,    KC_H,    KC_V,    KC_SPC,                     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX
     ),
 
     /*
@@ -297,7 +305,7 @@ void keyboard_post_init_user(void) {
 #endif
 }
 
-// Tri-layer thủ công: LT() không tự kích tri-layer như TL_LOWR/TL_UPPR.
+// Tri-layer thủ công: MO() không tự kích tri-layer như TL_LOWR/TL_UPPR.
 // Giữ LOWER + RAISE cùng lúc → bật ADJUST.
 layer_state_t layer_state_set_user(layer_state_t state) {
     return update_tri_layer_state(state, _LOWER, _RAISE, _ADJUST);
@@ -414,10 +422,10 @@ bool oled_task_user(void) {
 }
 #endif
 
-// ---------- Encoder: trái = volume (mặc định sofle.c), phải = cuộn (qua engine chuột, cuộn hi-res; tắt ở LOL) ----------
+// ---------- Encoder: trái = volume (mặc định sofle.c, 1 nấc = 1 bước nhờ ENCODER_RESOLUTIONS ở config.h), phải = cuộn (qua engine chuột, cuộn hi-res; tắt ở LOL) ----------
 bool encoder_update_user(uint8_t index, bool clockwise) {
     if (index == 1) {
-        if (get_highest_layer(layer_state | default_layer_state) != _LOL) { // LOL: mảnh phải tắt
+        if (get_highest_layer(layer_state | default_layer_state) != _LOL) { // LOL: encoder phải tắt
             me_wheel_notches(0, clockwise ? -ENCODER_SCROLL_STEPS : ENCODER_SCROLL_STEPS);
         }
         return false; // đã xử lý, không chạy hành vi mặc định (PgUp/PgDn)

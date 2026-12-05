@@ -8,10 +8,10 @@ Keymap mô phỏng cảm giác **Ferris Sweep (ZMK, [bacnx/zmk-config](https://g
 |-----|----------------|--------------------------------|-------------------------------------------------------------------|
 | 0   | **COLEMAK-DH** | Mặc định / SYS + 1             | Colemak-DH, mod ở thumb ngoài                                     |
 | 1   | **GAME**       | SYS + 2                        | QWERTY thuần như bàn phím thường — không combo, không hold-tap    |
-| 2   | **LOL**        | SYS + 3                        | Liên Minh — chỉ nửa trái hoạt động (cả encoder phải cũng tắt)     |
+| 2   | **LOL**        | SYS + 3                        | Liên Minh — trái chơi; phải: Win+1..5, media (encoder phải tắt)  |
 | 3   | **SF6**        | SYS + 4                        | Street Fighter 6 — kiểu hitbox, phím mặc định Classic             |
-| 4   | **LOWER**      | Giữ thumb trái trong (LT)      | Số + ký hiệu + F1–F12                                             |
-| 5   | **RAISE**      | Giữ thumb phải trong (LT)      | Nav: ← ↓ ↑ → ở N/E/I/O, Home/End, PgUp/Dn + mod thường tay trái   |
+| 4   | **LOWER**      | Giữ thumb trái trong (MO)      | Số + ký hiệu + F1–F12                                             |
+| 5   | **RAISE**      | Giữ thumb phải trong (MO)      | Nav: ← ↓ ↑ → ở N/E/I/O, Home/End, PgUp/Dn + mod thường tay trái   |
 | 6   | **ADJUST**     | Giữ LOWER + RAISE              | Volume, media                                                     |
 | 7   | **MOUSE**      | Combo Space+Enter / SYS + 5    | Chuột giống layer Mouse trong zmk-config                          |
 | 8   | **SYS**        | Giữ phím trái-trên (mọi mode)  | Đổi mode, bật chuột, bootloader                                   |
@@ -36,23 +36,16 @@ SYS: | (giữ) | Colemak | GAME | LOL | SF6 | Mouse |      | -- | -- | -- | -- |
 
 ```
 | SYS  |  1  |  2  |  3  |  4  |  5  |              |  6  |  7  |  8  |  9  |  0  |  `   |
-| Esc  |  Q  |  W  |  F  |  P  |  B  |              |  J  |  L  |  U  |  Y  |  ;  | Bspc |
-| Tab  |  A  |  R  |  S  |  T  |  G  |              |  M  |  N  |  E  |  I  |  O  |  '   |
+| Tab  |  Q  |  W  |  F  |  P  |  B  |              |  J  |  L  |  U  |  Y  |  ;  | Bspc |
+| Esc  |  A  |  R  |  S  |  T  |  G  |              |  M  |  N  |  E  |  I  |  O  |  '   |
 | Shift|  Z  |  X  |  C  |  D  |  V  | Mute |  | Play |  K  |  H  |  ,  |  .  |  /  | Shift|
-       | Alt | Gui |Ctrl |LOW/⌫|Space|              |Enter|RAI/⇥|Ctrl | Gui | Alt |
+       | Alt | Gui |Ctrl |LOWER|Space|              |Enter|RAISE|Ctrl | Gui | Alt |
 ```
 
-- Thumb **trong**: tap = Bspc / Tab, giữ = LOWER / RAISE (layer-tap). Tap rồi giữ lại nhanh (< 175 ms) = lặp Bspc/Tab.
+- Thumb **trong**: chỉ giữ = LOWER / RAISE (`MO`, không có tap → vào layer tức thì, không trễ). Giữ cả 2 = ADJUST.
+- Esc ở hàng home (út trái), Tab ở hàng trên. Bspc ở góc phải hàng trên.
 - 3 thumb ngoài = mod thường: Ctrl gần ngón cái nhất, rồi Gui, Alt ngoài cùng.
 - Nút nhấn encoder: trái = Mute, phải = Play/Pause.
-
-Timing (giống `&lt` trong zmk-config):
-
-| Tham số           | Giá trị | Ý nghĩa                                               |
-|-------------------|---------|-------------------------------------------------------|
-| `TAPPING_TERM`    | 200 ms  | Giữ thumb lâu hơn 200 ms → layer                      |
-| `QUICK_TAP_TERM`  | 175 ms  | Tap rồi giữ lại cùng phím trong 175 ms → lặp phím     |
-| `PERMISSIVE_HOLD` | bật     | Phím khác nhấn-và-thả trong lúc giữ thumb → layer     |
 
 ## RAISE (Nav)
 
@@ -75,6 +68,21 @@ Hàng home trái là mod thường (không tap-hold): giữ RAISE + Shift/Ctrl +
 ## GAME
 
 QWERTY thuần như bàn phím thường, không combo / hold-tap. Mod ở thumb: `-- Alt Ctrl Space Space | Enter Bspc Ctrl Alt --` (bỏ Super để không lỡ chạm Super/Start menu khi chơi). Shift ở út hàng dưới.
+
+## LOL (Liên Minh Huyền Thoại)
+
+```
+| SYS  |Ctl+6|Ctl+F| --  |  U  |  T  |              |Win+1|Win+2|Win+3|Win+4|Win+5|AltTab|
+|  B   |  1  |  2  |  3  |  4  |  5  |              | --  | --  | --  | --  | --  |  --  |
+| Tab  |  A  |  Q  |  W  |  E  |  R  |              | --  |Prev |Play |Next | --  |  --  |
+| Ctrl |  Z  |  X  |  C  |  D  |  F  | Mute |  | -- | --  | --  | --  | --  | --  |  --  |
+       |  G  |  P  |  H  |  V  |Space|              | --  | --  | --  | --  | --  |
+```
+
+- Nửa trái = chơi. Hàng trên cùng chỉ có phím không gấp: Ctrl+6 (thông thạo), Ctrl+F (FPS/ping), U (cụng tay), T (bảng biểu cảm); còn 1 ô trống.
+- H (ping cần tầm nhìn) ở thumb, chỗ T cũ.
+- Nửa phải: Win+1..5 nhảy tới app ghim trên taskbar, Alt+Tab; Prev / Play-Pause / Next ở N/E/I (giống ADJUST).
+- Encoder trái vẫn là volume, nhấn = Mute; encoder phải tắt.
 
 ## SF6 (Street Fighter 6, Classic)
 
@@ -141,7 +149,7 @@ Mẹo: bật **Options → Game → Pause Menu on Long Hold** để Esc/Tab ph�
 
 ## Encoder
 
-- **Trái:** Volume (mặc định từ `sofle.c`).
+- **Trái:** Volume (mặc định từ `sofle.c`), 1 nấc = 1 bước (`ENCODER_RESOLUTIONS { 4 }` trong `config.h`; nếu vẫn 2 bước hoặc phải xoay 2 nấc mới đổi, chỉnh số này).
 - **Phải:** Cuộn (qua engine chuột, cuộn hi-res); `ENCODER_SCROLL_STEPS` nấc mỗi bước. Tắt ở LOL.
 
 ## OLED
@@ -158,7 +166,6 @@ qmk compile -kb sofle/rev1 -km bacnx
 
 ## Tinh chỉnh nhanh (`config.h`)
 
-- Tap Bspc/Tab hay bị thành layer → tăng `TAPPING_TERM` (220–250). Vào layer bị chậm → giảm (180).
 - Space + Enter khó kích → tăng `COMBO_TERM` (80); hay kích nhầm khi gõ → tăng `COMBO_PRIOR_IDLE_MS`.
 - Chuột nhanh/chậm → `MOUSE_MOVE_VAL`, tỉ lệ ngang/dọc `MOUSE_MOVE_X_*` / `MOUSE_MOVE_Y_*`, tăng tốc `MOUSE_MOVE_TIME_TO_MAX`.
 - Cuộn nhanh/chậm → `MOUSE_SCROLL_VAL` (đơn vị 1/16 nấc mỗi giây, như ZMK); encoder → `ENCODER_SCROLL_STEPS`.
