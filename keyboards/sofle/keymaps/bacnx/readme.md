@@ -8,10 +8,10 @@ Keymap mô phỏng cảm giác **Ferris Sweep (ZMK, [bacnx/zmk-config](https://g
 |-----|----------------|--------------------------------|-------------------------------------------------------------------|
 | 0   | **COLEMAK-DH** | Mặc định / SYS + 1             | Colemak-DH, mod ở thumb ngoài                                     |
 | 1   | **GAME**       | SYS + 2                        | QWERTY thuần như bàn phím thường — không combo, không hold-tap    |
-| 2   | **LOL**        | SYS + 3                        | Liên Minh — chỉ nửa trái hoạt động (cả encoder phải cũng tắt)     |
+| 2   | **LOL**        | SYS + 3                        | Liên Minh — trái chơi; phải: Win+1..5, media (encoder phải tắt)  |
 | 3   | **SF6**        | SYS + 4                        | Street Fighter 6 — kiểu hitbox, phím mặc định Classic             |
-| 4   | **LOWER**      | Giữ thumb trái trong (LT)      | Số + ký hiệu + F1–F12                                             |
-| 5   | **RAISE**      | Giữ thumb phải trong (LT)      | Nav: ← ↓ ↑ → ở N/E/I/O, Home/End, PgUp/Dn + mod thường tay trái   |
+| 4   | **LOWER**      | Giữ thumb trái trong (MO)      | Số + ký hiệu + F1–F12                                             |
+| 5   | **RAISE**      | Giữ thumb phải trong (MO)      | Nav: ← ↓ ↑ → ở N/E/I/O, Home/End, PgUp/Dn + mod thường tay trái   |
 | 6   | **ADJUST**     | Giữ LOWER + RAISE              | Volume, media                                                     |
 | 7   | **MOUSE**      | Combo Space+Enter / SYS + 5    | Chuột giống layer Mouse trong zmk-config                          |
 | 8   | **SYS**        | Giữ phím trái-trên (mọi mode)  | Đổi mode, bật chuột, bootloader                                   |
@@ -68,6 +68,21 @@ Hàng home trái là mod thường (không tap-hold): giữ RAISE + Shift/Ctrl +
 ## GAME
 
 QWERTY thuần như bàn phím thường, không combo / hold-tap. Mod ở thumb: `-- Alt Ctrl Space Space | Enter Bspc Ctrl Alt --` (bỏ Super để không lỡ chạm Super/Start menu khi chơi). Shift ở út hàng dưới.
+
+## LOL (Liên Minh Huyền Thoại)
+
+```
+| SYS  | --  |Ctl+6|  T  | --  | --  |              |Win+1|Win+2|Win+3|Win+4|Win+5|AltTab|
+|  B   |  1  |  2  |  3  |  4  |  5  |              | --  | --  | --  | --  | --  |  --  |
+| Tab  |  A  |  Q  |  W  |  E  |  R  |              | --  |Prev |Play |Next | --  |  --  |
+| Ctrl |  Z  |  X  |  C  |  D  |  F  |  --  |  | -- | --  | --  | --  | --  | --  |  --  |
+       |  G  |  P  |  H  |  V  |Space|              | --  | --  | --  | --  | --  |
+```
+
+- Nửa trái = chơi. Hàng trên cùng chỉ có phím không gấp: Ctrl+6 (thông thạo), T (bảng biểu cảm); còn 3 ô trống.
+- H (ping cần tầm nhìn) ở thumb, chỗ T cũ.
+- Nửa phải: Win+1..5 nhảy tới app ghim trên taskbar, Alt+Tab; Prev / Play-Pause / Next ở N/E/I (giống ADJUST).
+- Encoder trái vẫn là volume; encoder phải tắt.
 
 ## SF6 (Street Fighter 6, Classic)
 

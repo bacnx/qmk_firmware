@@ -14,7 +14,7 @@
 enum layers {
     _COLEMAK_DH, // Colemak-DH, mặc định khi cắm
     _GAME,       // QWERTY thuần cho game chung chung — không combo, không hold-tap
-    _LOL,        // Liên Minh Huyền Thoại — chỉ mảnh trái, mảnh phải tắt
+    _LOL,        // Liên Minh Huyền Thoại — trái chơi, phải media + Win+1..5
     _SF6,        // Street Fighter 6 — kiểu hitbox, phím mặc định Classic
     _LOWER,      // Số + ký hiệu (giữ thumb trái trong)
     _RAISE,      // Nav + mod thường (giữ thumb phải trong)
@@ -89,15 +89,23 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     /*
-     * LOL (layer 2) — LMHT. Hàng 1: SYS -- Ctrl+6 Alt+Tab Play/Pause Next.
-     * Hàng 2: B 1–5. Hàng 3: Tab A QWER. Hàng 4: Ctrl Z X C D F. Thumb: G P T V Space. Phải tắt.
+     * LOL (layer 2) — LMHT. Nửa trái = chơi, nửa phải = media + chuyển cửa sổ Windows.
+     * Hàng trên cùng trái chỉ để phím không gấp: Ctrl+6 (thông thạo), T (bảng biểu cảm), 3 ô trống.
+     * Phím cần bấm nhanh ở hàng dưới / thumb: H (ping cần tầm nhìn) thay chỗ T ở thumb.
+     * ,-----------------------------------------.                    ,-----------------------------------------.
+     * | SYS  |  --  |Ctrl+6|  T   |  --  |  --  |                    | Win1 | Win2 | Win3 | Win4 | Win5 |AltTab|
+     * |  B   |  1   |  2   |  3   |  4   |  5   |                    |  --  |  --  |  --  |  --  |  --  |  --  |
+     * | Tab  |  A   |  Q   |  W   |  E   |  R   |-------.    ,-------|  --  | Prev | Play | Next |  --  |  --  |
+     * | Ctrl |  Z   |  X   |  C   |  D   |  F   |  --   |    |  --   |  --  |  --  |  --  |  --  |  --  |  --  |
+     *            |  G   |  P   |  H   |  V   | Space |          |  --   |  --  |  --  |  --  |  --  |
+     * Encoder trái vẫn là volume; encoder phải tắt.
      */
     [_LOL] = LAYOUT(
-        MO(_SYS), XXXXXXX, LCTL(KC_6), LALT(KC_TAB), KC_MPLY, KC_MNXT,           XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+        MO(_SYS), XXXXXXX, LCTL(KC_6), KC_T,  XXXXXXX, XXXXXXX,                   LGUI(KC_1), LGUI(KC_2), LGUI(KC_3), LGUI(KC_4), LGUI(KC_5), LALT(KC_TAB),
         KC_B,     KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                       XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
-        KC_TAB,   KC_A,    KC_Q,    KC_W,    KC_E,    KC_R,                       XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+        KC_TAB,   KC_A,    KC_Q,    KC_W,    KC_E,    KC_R,                       XXXXXXX, KC_MPRV, KC_MPLY, KC_MNXT, XXXXXXX, XXXXXXX,
         KC_LCTL,  KC_Z,    KC_X,    KC_C,    KC_D,    KC_F,    XXXXXXX,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
-                  KC_G,    KC_P,    KC_T,    KC_V,    KC_SPC,                     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX
+                  KC_G,    KC_P,    KC_H,    KC_V,    KC_SPC,                     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX
     ),
 
     /*
@@ -417,7 +425,7 @@ bool oled_task_user(void) {
 // ---------- Encoder: trái = volume (mặc định sofle.c, 1 nấc = 1 bước nhờ ENCODER_RESOLUTIONS ở config.h), phải = cuộn (qua engine chuột, cuộn hi-res; tắt ở LOL) ----------
 bool encoder_update_user(uint8_t index, bool clockwise) {
     if (index == 1) {
-        if (get_highest_layer(layer_state | default_layer_state) != _LOL) { // LOL: mảnh phải tắt
+        if (get_highest_layer(layer_state | default_layer_state) != _LOL) { // LOL: encoder phải tắt
             me_wheel_notches(0, clockwise ? -ENCODER_SCROLL_STEPS : ENCODER_SCROLL_STEPS);
         }
         return false; // đã xử lý, không chạy hành vi mặc định (PgUp/PgDn)
