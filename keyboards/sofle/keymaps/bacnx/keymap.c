@@ -51,23 +51,23 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      * ,-----------------------------------------.                    ,-----------------------------------------.
      * | SYS  |  1   |  2   |  3   |  4   |  5   |                    |  6   |  7   |  8   |  9   |  0   |  `   |
      * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
-     * | Esc  |  Q   |  W   |  F   |  P   |  B   |                    |  J   |  L   |  U   |  Y   |  ;   | Bspc |
+     * | Tab  |  Q   |  W   |  F   |  P   |  B   |                    |  J   |  L   |  U   |  Y   |  ;   | Bspc |
      * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
-     * | Tab  |  A   |  R   |  S   |  T   |  G   |-------.    ,-------|  M   |  N   |  E   |  I   |  O   |  '   |
+     * | Esc  |  A   |  R   |  S   |  T   |  G   |-------.    ,-------|  M   |  N   |  E   |  I   |  O   |  '   |
      * |------+------+------+------+------+------| Mute  |    | Play  |------+------+------+------+------+------|
      * | Shift|  Z   |  X   |  C   |  D   |  V   |-------|    |-------|  K   |  H   |  ,   |  .   |  /   | Shift|
      * `-----------------------------------------/       /     \      \-----------------------------------------'
-     *            | Alt  | Gui  | Ctrl |LOW/⌫ | /Space  /       \Enter \  |RAI/⇥ | Ctrl | Gui  | Alt  |
+     *            | Alt  | Gui  | Ctrl |LOWER | /Space  /       \Enter \  |RAISE | Ctrl | Gui  | Alt  |
      *            `----------------------------------'           '------''---------------------------'
-     * Thumb trong: tap = Bspc/Tab, giữ = LOWER/RAISE (layer-tap, không phải mod-tap).
+     * Thumb trong: chỉ giữ = LOWER/RAISE (MO, không có tap). Giữ cả 2 = ADJUST.
      * Space + Enter (cùng lúc) = bật/tắt MOUSE.
      */
     [_COLEMAK_DH] = LAYOUT(
         MO(_SYS), KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                       KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_GRV,
-        KC_ESC,   KC_Q,    KC_W,    KC_F,    KC_P,    KC_B,                       KC_J,    KC_L,    KC_U,    KC_Y,    KC_SCLN, KC_BSPC,
-        KC_TAB,   KC_A,    KC_R,    KC_S,    KC_T,    KC_G,                       KC_M,    KC_N,    KC_E,    KC_I,    KC_O,    KC_QUOT,
+        KC_TAB,   KC_Q,    KC_W,    KC_F,    KC_P,    KC_B,                       KC_J,    KC_L,    KC_U,    KC_Y,    KC_SCLN, KC_BSPC,
+        KC_ESC,   KC_A,    KC_R,    KC_S,    KC_T,    KC_G,                       KC_M,    KC_N,    KC_E,    KC_I,    KC_O,    KC_QUOT,
         KC_LSFT,  KC_Z,    KC_X,    KC_C,    KC_D,    KC_V,    KC_MUTE,  KC_MPLY, KC_K,    KC_H,    KC_COMM, KC_DOT,  KC_SLSH, KC_RSFT,
-                  KC_LALT, KC_LGUI, KC_LCTL, LT(_LOWER, KC_BSPC), KC_SPC,     KC_ENT,  LT(_RAISE, KC_TAB), KC_RCTL, KC_RGUI, KC_RALT
+                  KC_LALT, KC_LGUI, KC_LCTL, MO(_LOWER), KC_SPC,               KC_ENT,  MO(_RAISE), KC_RCTL, KC_RGUI, KC_RALT
     ),
 
     /*
@@ -297,7 +297,7 @@ void keyboard_post_init_user(void) {
 #endif
 }
 
-// Tri-layer thủ công: LT() không tự kích tri-layer như TL_LOWR/TL_UPPR.
+// Tri-layer thủ công: MO() không tự kích tri-layer như TL_LOWR/TL_UPPR.
 // Giữ LOWER + RAISE cùng lúc → bật ADJUST.
 layer_state_t layer_state_set_user(layer_state_t state) {
     return update_tri_layer_state(state, _LOWER, _RAISE, _ADJUST);
@@ -414,7 +414,7 @@ bool oled_task_user(void) {
 }
 #endif
 
-// ---------- Encoder: trái = volume (mặc định sofle.c), phải = cuộn (qua engine chuột, cuộn hi-res; tắt ở LOL) ----------
+// ---------- Encoder: trái = volume (mặc định sofle.c, 1 nấc = 1 bước nhờ ENCODER_RESOLUTIONS ở config.h), phải = cuộn (qua engine chuột, cuộn hi-res; tắt ở LOL) ----------
 bool encoder_update_user(uint8_t index, bool clockwise) {
     if (index == 1) {
         if (get_highest_layer(layer_state | default_layer_state) != _LOL) { // LOL: mảnh phải tắt

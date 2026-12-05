@@ -36,23 +36,16 @@ SYS: | (giữ) | Colemak | GAME | LOL | SF6 | Mouse |      | -- | -- | -- | -- |
 
 ```
 | SYS  |  1  |  2  |  3  |  4  |  5  |              |  6  |  7  |  8  |  9  |  0  |  `   |
-| Esc  |  Q  |  W  |  F  |  P  |  B  |              |  J  |  L  |  U  |  Y  |  ;  | Bspc |
-| Tab  |  A  |  R  |  S  |  T  |  G  |              |  M  |  N  |  E  |  I  |  O  |  '   |
+| Tab  |  Q  |  W  |  F  |  P  |  B  |              |  J  |  L  |  U  |  Y  |  ;  | Bspc |
+| Esc  |  A  |  R  |  S  |  T  |  G  |              |  M  |  N  |  E  |  I  |  O  |  '   |
 | Shift|  Z  |  X  |  C  |  D  |  V  | Mute |  | Play |  K  |  H  |  ,  |  .  |  /  | Shift|
-       | Alt | Gui |Ctrl |LOW/⌫|Space|              |Enter|RAI/⇥|Ctrl | Gui | Alt |
+       | Alt | Gui |Ctrl |LOWER|Space|              |Enter|RAISE|Ctrl | Gui | Alt |
 ```
 
-- Thumb **trong**: tap = Bspc / Tab, giữ = LOWER / RAISE (layer-tap). Tap rồi giữ lại nhanh (< 175 ms) = lặp Bspc/Tab.
+- Thumb **trong**: chỉ giữ = LOWER / RAISE (`MO`, không có tap → vào layer tức thì, không trễ). Giữ cả 2 = ADJUST.
+- Esc ở hàng home (út trái), Tab ở hàng trên. Bspc ở góc phải hàng trên.
 - 3 thumb ngoài = mod thường: Ctrl gần ngón cái nhất, rồi Gui, Alt ngoài cùng.
 - Nút nhấn encoder: trái = Mute, phải = Play/Pause.
-
-Timing (giống `&lt` trong zmk-config):
-
-| Tham số           | Giá trị | Ý nghĩa                                               |
-|-------------------|---------|-------------------------------------------------------|
-| `TAPPING_TERM`    | 200 ms  | Giữ thumb lâu hơn 200 ms → layer                      |
-| `QUICK_TAP_TERM`  | 175 ms  | Tap rồi giữ lại cùng phím trong 175 ms → lặp phím     |
-| `PERMISSIVE_HOLD` | bật     | Phím khác nhấn-và-thả trong lúc giữ thumb → layer     |
 
 ## RAISE (Nav)
 
@@ -141,7 +134,7 @@ Mẹo: bật **Options → Game → Pause Menu on Long Hold** để Esc/Tab ph�
 
 ## Encoder
 
-- **Trái:** Volume (mặc định từ `sofle.c`).
+- **Trái:** Volume (mặc định từ `sofle.c`), 1 nấc = 1 bước (`ENCODER_RESOLUTIONS { 4 }` trong `config.h`; nếu vẫn 2 bước hoặc phải xoay 2 nấc mới đổi, chỉnh số này).
 - **Phải:** Cuộn (qua engine chuột, cuộn hi-res); `ENCODER_SCROLL_STEPS` nấc mỗi bước. Tắt ở LOL.
 
 ## OLED
@@ -158,7 +151,6 @@ qmk compile -kb sofle/rev1 -km bacnx
 
 ## Tinh chỉnh nhanh (`config.h`)
 
-- Tap Bspc/Tab hay bị thành layer → tăng `TAPPING_TERM` (220–250). Vào layer bị chậm → giảm (180).
 - Space + Enter khó kích → tăng `COMBO_TERM` (80); hay kích nhầm khi gõ → tăng `COMBO_PRIOR_IDLE_MS`.
 - Chuột nhanh/chậm → `MOUSE_MOVE_VAL`, tỉ lệ ngang/dọc `MOUSE_MOVE_X_*` / `MOUSE_MOVE_Y_*`, tăng tốc `MOUSE_MOVE_TIME_TO_MAX`.
 - Cuộn nhanh/chậm → `MOUSE_SCROLL_VAL` (đơn vị 1/16 nấc mỗi giây, như ZMK); encoder → `ENCODER_SCROLL_STEPS`.

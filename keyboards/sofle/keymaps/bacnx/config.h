@@ -26,11 +26,6 @@
 // ---------- NKRO: bật mặc định (game cần nhiều phím cùng lúc) ----------
 #define NKRO_DEFAULT_ON true
 
-// ---------- Layer-tap ở thumb trong (Bspc/LOWER, Tab/RAISE) — giống &lt trong zmk-config ----------
-#define TAPPING_TERM   200 // ms: giữ lâu hơn → layer (ZMK tapping-term-ms)
-#define QUICK_TAP_TERM 175 // tap rồi giữ lại cùng phím trong 175ms → lặp Bspc/Tab (ZMK quick-tap-ms)
-#define PERMISSIVE_HOLD    // phím khác nhấn-và-thả trong lúc giữ → layer (ZMK balanced)
-
 // ---------- Combo (Space + Enter → bật/tắt MOUSE) ----------
 #define COMBO_TERM 60           // ms: 2 phím phải xuống trong 60ms (ZMK timeout-ms)
 #define COMBO_SHOULD_TRIGGER    // chỉ chạy combo ở Colemak/MOUSE (xem combo_should_trigger)
@@ -50,3 +45,11 @@
 
 // ---------- Encoder phải: cuộn ----------
 #define ENCODER_SCROLL_STEPS 2 // số nấc cuộn mỗi lần xoay 1 nấc encoder (1 = chậm, 3–4 = nhanh)
+
+// ---------- Encoder trái: volume, 1 nấc = 1 bước ----------
+// rev1/keyboard.json đặt resolution 2 (ENCODER_RESOLUTION / _RIGHT) → mỗi nấc gửi 2 sự kiện (VOLU x2).
+// Đổi sang resolution riêng từng encoder: trái 4 (1 sự kiện/nấc), phải giữ 2 (cuộn như cũ).
+#undef ENCODER_RESOLUTION
+#undef ENCODER_RESOLUTION_RIGHT
+#define ENCODER_RESOLUTIONS { 4 }
+#define ENCODER_RESOLUTIONS_RIGHT { 2 }
