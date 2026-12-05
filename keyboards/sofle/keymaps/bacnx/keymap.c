@@ -90,10 +90,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     /*
      * LOL (layer 2) — LMHT. Nửa trái = chơi, nửa phải = media + chuyển cửa sổ Windows.
-     * Hàng trên cùng trái chỉ để phím không gấp: Ctrl+6 (thông thạo), U (cụng tay), T (bảng biểu cảm), 2 ô trống.
+     * Hàng trên cùng trái chỉ để phím không gấp: Ctrl+6 (thông thạo), Ctrl+F (FPS/ping), U (cụng tay), T (bảng biểu cảm), 1 ô trống.
      * Phím cần bấm nhanh ở thumb: H (ping cần tầm nhìn) thay chỗ T ở thumb.
      * ,-----------------------------------------.                    ,-----------------------------------------.
-     * | SYS  |Ctrl+6|  --  |  --  |  U   |  T   |                    | Win1 | Win2 | Win3 | Win4 | Win5 |AltTab|
+     * | SYS  |Ctrl+6|Ctrl+F|  --  |  U   |  T   |                    | Win1 | Win2 | Win3 | Win4 | Win5 |AltTab|
      * |  B   |  1   |  2   |  3   |  4   |  5   |                    |  --  |  --  |  --  |  --  |  --  |  --  |
      * | Tab  |  A   |  Q   |  W   |  E   |  R   |-------.    ,-------|  --  | Prev | Play | Next |  --  |  --  |
      * | Ctrl |  Z   |  X   |  C   |  D   |  F   | Mute  |    |  --   |  --  |  --  |  --  |  --  |  --  |  --  |
@@ -101,7 +101,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      * Encoder trái vẫn là volume, nhấn = Mute; encoder phải tắt.
      */
     [_LOL] = LAYOUT(
-        MO(_SYS), LCTL(KC_6), XXXXXXX, XXXXXXX, KC_U, KC_T,                   LGUI(KC_1), LGUI(KC_2), LGUI(KC_3), LGUI(KC_4), LGUI(KC_5), LALT(KC_TAB),
+        MO(_SYS), LCTL(KC_6), LCTL(KC_F), XXXXXXX, KC_U, KC_T,                   LGUI(KC_1), LGUI(KC_2), LGUI(KC_3), LGUI(KC_4), LGUI(KC_5), LALT(KC_TAB),
         KC_B,     KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                       XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
         KC_TAB,   KC_A,    KC_Q,    KC_W,    KC_E,    KC_R,                       XXXXXXX, KC_MPRV, KC_MPLY, KC_MNXT, XXXXXXX, XXXXXXX,
         KC_LCTL,  KC_Z,    KC_X,    KC_C,    KC_D,    KC_F,    KC_MUTE,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
