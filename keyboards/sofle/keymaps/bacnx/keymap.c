@@ -90,22 +90,22 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     /*
      * LOL (layer 2) — LMHT. Nửa trái = chơi, nửa phải = media + chuyển cửa sổ Windows.
-     * Hàng trên cùng trái chỉ để phím không gấp: Ctrl+6 (thông thạo), T (bảng biểu cảm), 3 ô trống.
-     * Phím cần bấm nhanh ở hàng dưới / thumb: H (ping cần tầm nhìn) thay chỗ T ở thumb.
+     * Hàng trên cùng trái chỉ để phím không gấp: Ctrl+6 (thông thạo), T (bảng biểu cảm), P (shop), 2 ô trống.
+     * Phím cần bấm nhanh ở thumb: U H cạnh nhau (H = ping cần tầm nhìn).
      * ,-----------------------------------------.                    ,-----------------------------------------.
-     * | SYS  |  --  |Ctrl+6|  T   |  --  |  --  |                    | Win1 | Win2 | Win3 | Win4 | Win5 |AltTab|
+     * | SYS  |  --  |Ctrl+6|  T   |  P   |  --  |                    | Win1 | Win2 | Win3 | Win4 | Win5 |AltTab|
      * |  B   |  1   |  2   |  3   |  4   |  5   |                    |  --  |  --  |  --  |  --  |  --  |  --  |
      * | Tab  |  A   |  Q   |  W   |  E   |  R   |-------.    ,-------|  --  | Prev | Play | Next |  --  |  --  |
      * | Ctrl |  Z   |  X   |  C   |  D   |  F   |  --   |    |  --   |  --  |  --  |  --  |  --  |  --  |  --  |
-     *            |  G   |  P   |  H   |  V   | Space |          |  --   |  --  |  --  |  --  |  --  |
+     *            |  G   |  U   |  H   |  V   | Space |          |  --   |  --  |  --  |  --  |  --  |
      * Encoder trái vẫn là volume; encoder phải tắt.
      */
     [_LOL] = LAYOUT(
-        MO(_SYS), XXXXXXX, LCTL(KC_6), KC_T,  XXXXXXX, XXXXXXX,                   LGUI(KC_1), LGUI(KC_2), LGUI(KC_3), LGUI(KC_4), LGUI(KC_5), LALT(KC_TAB),
+        MO(_SYS), XXXXXXX, LCTL(KC_6), KC_T,  KC_P,    XXXXXXX,                   LGUI(KC_1), LGUI(KC_2), LGUI(KC_3), LGUI(KC_4), LGUI(KC_5), LALT(KC_TAB),
         KC_B,     KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                       XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
         KC_TAB,   KC_A,    KC_Q,    KC_W,    KC_E,    KC_R,                       XXXXXXX, KC_MPRV, KC_MPLY, KC_MNXT, XXXXXXX, XXXXXXX,
         KC_LCTL,  KC_Z,    KC_X,    KC_C,    KC_D,    KC_F,    XXXXXXX,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
-                  KC_G,    KC_P,    KC_H,    KC_V,    KC_SPC,                     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX
+                  KC_G,    KC_U,    KC_H,    KC_V,    KC_SPC,                     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX
     ),
 
     /*

@@ -72,15 +72,15 @@ QWERTY thuần như bàn phím thường, không combo / hold-tap. Mod ở thumb
 ## LOL (Liên Minh Huyền Thoại)
 
 ```
-| SYS  | --  |Ctl+6|  T  | --  | --  |              |Win+1|Win+2|Win+3|Win+4|Win+5|AltTab|
+| SYS  | --  |Ctl+6|  T  |  P  | --  |              |Win+1|Win+2|Win+3|Win+4|Win+5|AltTab|
 |  B   |  1  |  2  |  3  |  4  |  5  |              | --  | --  | --  | --  | --  |  --  |
 | Tab  |  A  |  Q  |  W  |  E  |  R  |              | --  |Prev |Play |Next | --  |  --  |
 | Ctrl |  Z  |  X  |  C  |  D  |  F  |  --  |  | -- | --  | --  | --  | --  | --  |  --  |
-       |  G  |  P  |  H  |  V  |Space|              | --  | --  | --  | --  | --  |
+       |  G  |  U  |  H  |  V  |Space|              | --  | --  | --  | --  | --  |
 ```
 
-- Nửa trái = chơi. Hàng trên cùng chỉ có phím không gấp: Ctrl+6 (thông thạo), T (bảng biểu cảm); còn 3 ô trống.
-- H (ping cần tầm nhìn) ở thumb, chỗ T cũ.
+- Nửa trái = chơi. Hàng trên cùng chỉ có phím không gấp: Ctrl+6 (thông thạo), T (bảng biểu cảm), P (shop); còn 2 ô trống.
+- Thumb: U và H (ping cần tầm nhìn) cạnh nhau; P (shop) lên hàng trên cùng để nhường chỗ cho U.
 - Nửa phải: Win+1..5 nhảy tới app ghim trên taskbar, Alt+Tab; Prev / Play-Pause / Next ở N/E/I (giống ADJUST).
 - Encoder trái vẫn là volume; encoder phải tắt.
 
